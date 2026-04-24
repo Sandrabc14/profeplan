@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ProfePlan - Gestión Educativa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="image/favicon.png" type="image/png">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <div class="logo">
+        <img src="image/logo.png" alt="ProfePlan Logo">
+    </div>
+    
+    <div id="user-info" class="user-badge">
+        </div>
+</header>
+
+<nav id="nav-menu" class="nav-menu">
+    <a href="calendario.html">Calendario</a>
+    <a href="alumnos.html">Alumnos</a>
+    <a href="notas.html">Notas</a>
+    <a href="tareas.html">Tareas</a>
+    <a href="tutorias.html">Tutorías</a>
+    <a href="#" id="logout-link" style="color: #ff4b5c; display: none;">Cerrar Sesión 🚪</a>
+</nav>
+
+<section class="content">
+    <h1 id="welcome-title">Bienvenido a ProfePlan</h1>
+    <p>La solución digital para docentes que quieren dejar atrás el papel</p>
+    <button id="btn-main-action" onclick="window.location.href='login.html'">Acceder a la Plataforma</button>
+</section>
+
+<section>
+    <h2>Funciones Principales</h2>
+    <div class="features">
+        <div class="card" onclick="location.href='calendario.html'">
+            <h3>📅 Calendario</h3>
+            <p>Organización de clases, exámenes y eventos escolares.</p>
+        </div>
+
+        <div class="card" onclick="location.href='alumnos.html'">
+            <h3>👩‍🎓 Gestión de Alumnos</h3>
+            <p>Listado completo con información personalizada.</p>
+        </div>
+
+        <div class="card" onclick="location.href='notas.html'">
+            <h3>📝 Notas</h3>
+            <p>Registro de calificaciones y seguimiento del rendimiento académico.</p>
+        </div>
+
+        <div class="card" onclick="location.href='tareas.html'">
+            <h3>📚 Tareas</h3>
+            <p>Gestión de deberes, trabajos y entregas del alumnado.</p>
+        </div>
+
+        <div class="card" onclick="location.href='tutorias.html'">
+            <h3>👨‍👩‍👧 Tutorías</h3>
+            <p>Control de reuniones con familias y seguimiento personalizado.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 ProfePlan - Proyecto Final DAW</p>
+</footer>
+
+<script>
+    // 1. Lógica del Menú Desplegable
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+
+    // 2. Lógica de Personalización (Nombre y Emoji)
+    document.addEventListener('DOMContentLoaded', () => {
+        const userInfo = document.getElementById('user-info');
+        const logoutLink = document.getElementById('logout-link');
+        const btnMainAction = document.getElementById('btn-main-action');
+        const welcomeTitle = document.getElementById('welcome-title');
+
+        // Recuperamos datos de Sandra
+        const token = localStorage.getItem('token');
+        const nombre = localStorage.getItem('nombreUsuario') || 'Profe';
+
+        if (token) {
+            // SI ESTÁ LOGUEADO:
+            userInfo.innerHTML = `<span>👨‍🏫 Hola, <b>${nombre}</b></span>`;
+            logoutLink.style.display = 'block';
+            
+            // Cambiamos el botón principal por algo más útil
+            welcomeTitle.innerText = `¡Hola de nuevo, ${nombre}! 👋`;
+            btnMainAction.innerText = 'Ir a Mis Alumnos';
+            btnMainAction.onclick = () => window.location.href = 'alumnos.html';
+        } else {
+            // SI NO HAY TOKEN:
+            userInfo.innerHTML = `<span>Invitado 👤</span>`;
+        }
+
+        // Lógica de cerrar sesión
+        logoutLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear();
+            window.location.href = 'login.html';
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Notas - ProfePlan</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="image/favicon.png" type="image/png">
+</head>
+<body>
+
+    <h1>Cuaderno de Notas</h1>
+
+    <div class="contenedor-notas">
+        <table class="tabla-notas" border="1" style="border-collapse: collapse; width: 100%; max-width: 800px; margin-bottom: 20px;">
+            <thead>
+                <tr style="background-color: #f4f4f4;">
+                    <th style="padding: 10px; text-align: left;">Alumno</th>
+                    <th style="padding: 10px;">Examen Tema 1</th>
+                    <th style="padding: 10px;">Examen Tema 2</th>
+                    <th style="padding: 10px;">Media</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px;"><strong>Silvia Mayordomo</strong></td>
+                    <td style="padding: 10px; text-align: center;"><input type="number" min="0" max="10" value="8" style="width: 50px;"></td>
+                    <td style="padding: 10px; text-align: center;"><input type="number" min="0" max="10" value="7" style="width: 50px;"></td>
+                    <td style="padding: 10px; text-align: center;">7.50</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Antonio Garcia</strong></td>
+                    <td style="padding: 10px; text-align: center;"><input type="number" min="0" max="10" value="5" style="width: 50px;"></td>
+                    <td style="padding: 10px; text-align: center;"><input type="number" min="0" max="10" value="6" style="width: 50px;"></td>
+                    <td style="padding: 10px; text-align: center;">5.50</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><strong>Rocio Camacho</strong></td>
+                    <td style="padding: 10px; text-align: center;"><input type="number" min="0" max="10" value="9" style="width: 50px;"></td>
+                    <td style="padding: 10px; text-align: center;"><input type="number" min="0" max="10" value="10" style="width: 50px;"></td>
+                    <td style="padding: 10px; text-align: center;">9.50</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="alumno-btn" style="cursor: pointer;">Guardar Notas</button>
+    </div>
+
+    <br>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filas = document.querySelectorAll(".tabla-notas tbody tr");
+
+    // =========================
+    // ✅ 1. RECALCULAR MEDIAS
+    // =========================
+    filas.forEach(fila => {
+        const inputs = fila.querySelectorAll("input");
+        const celdaMedia = fila.querySelector("td:last-child");
+
+        function calcularMedia() {
+            const nota1 = parseFloat(inputs[0].value) || 0;
+            const nota2 = parseFloat(inputs[1].value) || 0;
+
+            const media = ((nota1 + nota2) / 2).toFixed(2);
+            celdaMedia.textContent = media;
+        }
+
+        // Escuchar cambios
+        inputs[0].addEventListener("input", calcularMedia);
+        inputs[1].addEventListener("input", calcularMedia);
+
+        // Calcular media inicial al cargar
+        calcularMedia();
+    });
+
+    // =========================
+    // ✅ 2. GUARDAR NOTAS
+    // =========================
+    document.querySelector(".alumno-btn").addEventListener("click", function () {
+
+        const datos = [];
+
+        filas.forEach(fila => {
+            const inputs = fila.querySelectorAll("input");
+
+            const alumno = fila.querySelector("td strong").innerText;
+
+            const nota1 = parseFloat(inputs[0].value) || 0;
+            const nota2 = parseFloat(inputs[1].value) || 0;
+
+            const media = ((nota1 + nota2) / 2).toFixed(2);
+
+            datos.push({
+                alumno,
+                nota1,
+                nota2,
+                media
+            });
+        });
+
+        console.log("Datos guardados:", datos);
+
+        alert("Notas guardadas correctamente (simulado)");
+
+        
+        fetch("http://localhost:3000/notas", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+.then(data => {
+    console.log(data);
+    alert("Notas guardadas en la base de datos ✅");
+})
+.catch(err => {
+    console.error(err);
+    alert("Error al guardar ❌");
+    
+    });
+});
+});
+
+</script>
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tareas - ProfePlan</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="image/favicon.png" type="image/png">
+</head>
+<body>
+
+    <h1>Gestión de Tareas</h1>
+
+    <div class="nueva-tarea" style="margin-bottom: 40px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; max-width: 600px;">
+        <h3>Añadir nueva tarea</h3>
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+            <input type="text" id="input-tarea" placeholder="Ej: Corregir exámenes de mates..." style="flex: 1; padding: 10px;" required>
+            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                <input type="checkbox" id="check-importante"> <strong>Importante ⚠️</strong>
+            </label>
+        </div>
+        <button id="btn-agregar" class="alumno-btn" style="cursor: pointer; width: 100%;">Añadir Tarea</button>
+    </div>
+
+    <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+        
+        <div style="flex: 1; min-width: 300px;">
+            <h2 style="color: #d9534f; border-bottom: 2px solid #d9534f; padding-bottom: 10px;">⚠️ Importantes</h2>
+            <div id="lista-importantes" class="lista-alumnos">
+                </div>
+        </div>
+
+        <div style="flex: 1; min-width: 300px;">
+            <h2 style="color: #333; border-bottom: 2px solid #ccc; padding-bottom: 10px;">📋 Pendientes</h2>
+            <div id="lista-pendientes" class="lista-alumnos">
+                </div>
+        </div>
+
+    </div>
+
+    <br><br>
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+
+    <script src="js/tareas.js"></script>
+</body>
+</html>
