@@ -1,0 +1,448 @@
+/* ==========================
+   RESET BÁSICO
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ← AÑADE ESTO: hace que el body ocupe toda la pantalla */
+html {
+    height: 100%;
+}
+
+body {
+    background-color: #f7f5f2;
+    color: #333;
+    min-height: 100vh;        /* ← ocupa al menos toda la altura de la ventana */
+    display: flex;            /* ← activa flexbox */
+    flex-direction: column;   /* ← apila elementos en columna */
+}
+
+/* ==========================
+   BOTONES
+========================= */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #d8cfc4;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #b5a690;
+}
+
+/* ==========================
+   TOPBAR Y LOGO
+========================= */
+.topbar {
+    height: 120px;
+    background-color: #f7f5f2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;  /* user-badge a la derecha, toggle a la izquierda */
+    padding: 0 20px;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* ← Logo centrado absolutamente para que no dependa del flex */
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo img {
+    height: 160px;        /* ← más grande */
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+.user-badge {
+    margin-left: auto;   /* ← lo empuja a la derecha */
+    color: rgb(8, 8, 8);
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+/* ==========================
+   MENÚ DESPLEGABLE
+========================= */
+.menu-toggle {
+    position: absolute;
+    left: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.nav-menu {
+    position: absolute;
+    top: 120px;
+    left: 0;
+    background-color: #d8cfc4;
+    width: 200px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    border-radius: 0 0 8px 8px;
+    z-index: 1000;
+}
+
+.nav-menu a {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    transition: 0.2s;
+}
+
+.nav-menu a:hover {
+    background-color: #b5a690;
+    color: #fff;
+}
+
+.nav-menu.active {
+    display: flex;
+}
+
+/* ==========================
+   SECCIÓN PRINCIPAL
+========================= */
+.content {
+    padding: 40px;
+    text-align: center;
+}
+
+.content p {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+/* ==========================
+   FUNCIONES / CARDS
+========================= */
+section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);  /* ← 6 columnas invisibles */
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 50px auto;
+}
+
+/* Las 3 primeras ocupan 2 columnas cada una → 2+2+2 = 6 ✓ */
+.card:nth-child(1),
+.card:nth-child(2),
+.card:nth-child(3) {
+    grid-column: span 2;
+}
+
+/* Las 2 últimas ocupan 3 columnas cada una, centradas → 3+3 = 6 ✓ */
+.card:nth-child(4),
+.card:nth-child(5) {
+    grid-column: span 3;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+/* ==========================
+   SECCIÓN PRINCIPAL → crece para empujar el footer
+========================= */
+main, section:not(:last-of-type), .content {
+    flex: 1; /* ← esto no es suficiente solo, mejor usamos el truco de abajo */
+}
+
+/* ← La forma más limpia: el wrapper de contenido crece */
+body > section:last-of-type {
+    flex: 1;  /* la última sección (features) empuja el footer hacia abajo */
+}
+
+/* ==========================
+   FOOTER ← REEMPLAZA ESTE BLOQUE
+========================= */
+footer {
+    background-color: #d8cfc4;          /* tono más cálido, consistente con el diseño */
+    padding: 35px 20px;                  /* más altura para que respire */
+    text-align: center;
+    margin-top: auto;                    /* ← empuja el footer al fondo siempre */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-top: 1px solid #b5a690;      /* línea sutil de separación */
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: #6d635c;
+    letter-spacing: 0.03em;
+}
+
+/* Icono decorativo centrado encima del texto */
+footer::before {
+    content: '🎓';
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* ==========================
+   RESPONSIVE
+========================= */
+@media (min-width: 768px) {
+    .menu-toggle {
+        display: none;
+    }
+    .nav-menu {
+        position: static;
+        display: flex !important;
+        flex-direction: row;
+        width: auto;
+        background-color: transparent;
+        box-shadow: none;
+    }
+    .nav-menu a {
+        border: none;
+        padding: 0 15px;
+    }
+}
+
+/* ===== LOGIN PAGE ===== */
+
+.login-body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background-color:#f7f5f2;
+}
+
+.login-box{
+background:white;
+padding:40px;
+width:320px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+/* Logo pequeño */
+.login-logo{
+width:90px;
+margin-bottom:15px;
+}
+
+/* título */
+.login-box h2{
+margin-bottom:20px;
+}
+
+/* formulario */
+.login-box form{
+display:flex;
+flex-direction:column;
+}
+
+.login-box label{
+text-align:left;
+font-size:14px;
+margin-bottom:5px;
+}
+
+.login-box input{
+padding:10px;
+margin-bottom:15px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* botón */
+.login-box button{
+margin-top:10px;
+padding:10px;
+border:none;
+border-radius:8px;
+background-color:#d8cfc4;
+cursor:pointer;
+font-weight:500;
+}
+
+.login-box button:hover{
+background-color:#b5a690;
+}
+
+/* volver */
+.back-link{
+display:block;
+margin-top:15px;
+font-size:14px;
+text-decoration:none;
+color:#666;
+}
+/* ===== CALENDARIO PAGE ===== */
+.calendar-container {
+  width: 400px;
+  margin: 50px auto;
+  font-family: Arial, sans-serif;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.calendar-header button {
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  border: none;
+  background-color: #4CAF50;
+  color: white;
+}
+
+.weekdays, .calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.weekdays div {
+  font-weight: bold;
+  padding: 10px 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.calendar-days div {
+  border: 1px solid #eee;
+  min-height: 70px;
+  padding: 5px;
+  cursor: pointer;
+  position: relative;
+}
+
+.calendar-days div:hover {
+  background-color: #f0f0f0;
+}
+
+.today {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.event {
+  display: block;
+  background-color: #ffeb3b;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background:white;
+  padding:20px;
+  border-radius:8px;
+  width:300px;
+  text-align:center;
+  position: relative;
+}
+
+#close-modal {
+  position:absolute;
+  top:10px;
+  right:15px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* ===== ALUMNOS PAGE ===== */
+.info-alumno {
+    display: none; /* Escondido por defecto */
+    padding: 15px;
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    border-top: none;
+}
+
+.info-alumno.show {
+    display: block; /* Se muestra al pulsar el botón */
+}
+
+.lista-alumnos{
+max-width:600px;
+margin:40px auto;
+}
+
+.alumno{
+margin-bottom:10px;
+}
+
+.alumno-btn{
+width:100%;
+padding:15px;
+background:#d8cfc4;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+text-align:left;
+}
+
+.alumno-btn:hover{
+background:#b5a690;
+color:white;
+}
+
+
+
+
+/* React Root Fix */
+#root { min-height: 100vh; display: flex; flex-direction: column; width: 100%; }

@@ -1,17 +1,58 @@
-const alumnoModel = require('../models/alumnoModel');
+const alumnoModel = require("../models/alumnoModel");
 
-// Usamos exports.nombre para que el router lo encuentre fácil
+// 📌 LISTAR
 exports.obtenerAlumnos = async (req, res) => {
   try {
-    // Usamos req.user.id porque así lo guarda el middleware ahora
-    const profesorId = req.user.id; 
+    const usuario_id = req.user.id;
 
-    console.log("Buscando alumnos para el profesor ID:", profesorId);
-
-    const alumnos = await alumnoModel.obtenerAlumnosPorProfesor(profesorId);
+    const alumnos = await alumnoModel.obtenerAlumnosPorProfesor(usuario_id);
     res.json(alumnos);
+
   } catch (error) {
-    console.error("Error en obtenerAlumnos:", error);
-    res.status(500).json({ mensaje: "Error del servidor" });
+    res.status(500).json({ mensaje: "Error al obtener alumnos" });
+  }
+};
+
+// 📌 CREAR
+exports.crearAlumno = async (req, res) => {
+  try {
+    const usuario_id = req.user.id;
+    const { nombre, curso, alergia } = req.body;
+
+    await alumnoModel.crearAlumno(nombre, curso, alergia, usuario_id);
+
+    res.status(201).json({ mensaje: "Alumno creado" });
+
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al crear alumno" });
+  }
+};
+
+// 📌 ACTUALIZAR
+exports.actualizarAlumno = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { nombre, curso, alergia } = req.body;
+
+    await alumnoModel.actualizarAlumno(id, nombre, curso, alergia);
+
+    res.json({ mensaje: "Alumno actualizado" });
+
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al actualizar alumno" });
+  }
+};
+
+// 📌 BORRAR
+exports.eliminarAlumno = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    await alumnoModel.eliminarAlumno(id);
+
+    res.json({ mensaje: "Alumno eliminado" });
+
+  } catch (error) {
+    res.status(500).json({ mensaje: "Error al eliminar alumno" });
   }
 };

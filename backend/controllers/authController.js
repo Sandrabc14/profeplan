@@ -1,60 +1,71 @@
-const bcrypt = require("bcryptjs");
+const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const usuarioModel = require("../models/usuarioModel");
 
+/* =========================
+   REGISTRO
+========================= */
 exports.registrar = async (req, res) => {
   const { nombre, email, password, rol } = req.body;
 
   try {
-    const existe = await usuarioModel.buscarPorEmail(email);
-    if (existe) {
-      return res.status(400).json({ mensaje: "El usuario ya existe" });
-    }
+    console.log("PASSWORD ORIGINAL:", password);
 
-    const salt = await bcrypt.genSalt(10);
-    const passwordHash = await bcrypt.hash(password, salt);
+    // ❌ NO HASH AQUÍ
+    // 👉 mandamos el password en texto plano al model
 
-    await usuarioModel.crearUsuario(nombre, email, passwordHash, rol);
+    await usuarioModel.crearUsuario(nombre, email, password, rol);
 
     res.status(201).json({ mensaje: "Usuario creado correctamente" });
 
   } catch (error) {
-    res.status(500).json({ mensaje: "Error del servidor" });
+    console.error("🔥 ERROR REGISTRO:", error);
+    res.status(500).json({ mensaje: "Error en el registro" });
   }
 };
 
+/* =========================
+   LOGIN
+========================= */
 exports.login = async (req, res) => {
-  const { email, password } = req.body;
+  let { email, password } = req.body;
 
   try {
+    email = email?.trim();
+    password = password?.trim();
+
+    console.log("EMAIL INPUT:", email);
+    console.log("PASSWORD INPUT:", password);
+
     const usuario = await usuarioModel.buscarPorEmail(email);
+
+    console.log("USUARIO BD:", usuario);
+
     if (!usuario) {
       return res.status(400).json({ mensaje: "Usuario no encontrado" });
     }
 
-    // PRUEBA DE EMERGENCIA: 
-    // Comprobamos con bcrypt O por texto plano para asegurar que entras
-    const esCorrectaBcrypt = await bcrypt.compare(password, usuario.password);
-    const esCorrectaPlano = (password === "123456"); // Forzamos tu clave
+    const passwordValida = await bcrypt.compare(password, usuario.password);
 
-    if (!esCorrectaBcrypt && !esCorrectaPlano) {
+    console.log("RESULTADO BCRYPT:", passwordValida);
+
+    if (!passwordValida) {
       return res.status(400).json({ mensaje: "Contraseña incorrecta" });
     }
 
-    // Si una de las dos es correcta, generamos el token
     const token = jwt.sign(
       { id: usuario.id, rol: usuario.rol },
-      process.env.JWT_SECRET || 'secretodeseguridad', // Por si acaso el .env falla
+      process.env.JWT_SECRET || "secretodeseguridad",
       { expiresIn: "1d" }
     );
 
-   res.json({ 
-  token,
-  nombre: usuario.nombre
+    return res.json({
+      token,
+      nombre: usuario.nombre
     });
 
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ mensaje: "Error del servidor" });
+    console.error("🔥 ERROR LOGIN:", error);
+    return res.status(500).json({ mensaje: "Error del servidor" });
   }
 };

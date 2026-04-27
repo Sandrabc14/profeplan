@@ -1,8 +1,9 @@
 const express = require("express");
 const router = express.Router();
-const { registrar, login } = require("../controllers/authController");
+const authController = require("../controllers/authController");
 
-router.post("/register", registrar);
-router.post("/login", login);
+router.post("/registrar", authController.registrar);
+router.post("/login", authController.login);
+console.log("🔥 AUTH CONTROLLER CARGADO");
 
 module.exports = router;
