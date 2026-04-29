@@ -1,6 +1,6 @@
 const db = require("../config/db");
 
-// 📌 OBTENER TODOS (del profesor logueado)
+// 📌 OBTENER TODOS
 const obtenerAlumnosPorProfesor = async (usuario_id) => {
   const [rows] = await db.execute(
     "SELECT * FROM alumnos WHERE usuario_id = ?",
@@ -21,7 +21,7 @@ const crearAlumno = async (nombre, curso, alergia, usuario_id) => {
 // 📌 ACTUALIZAR
 const actualizarAlumno = async (id, nombre, curso, alergia) => {
   const [result] = await db.execute(
-    "UPDATE alumnos SET nombre=?, curso=?, alergia=? WHERE id=?",
+    "SELECT id, nombre, curso, alergia FROM alumnos WHERE usuario_id = ?",
     [nombre, curso, alergia, id]
   );
   return result;

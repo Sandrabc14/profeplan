@@ -3,13 +3,19 @@ const alumnoModel = require("../models/alumnoModel");
 // 📌 LISTAR
 exports.obtenerAlumnos = async (req, res) => {
   try {
+    if (!req.user || !req.user.id) {
+      return res.status(401).json({ mensaje: "No autorizado" });
+    }
+
     const usuario_id = req.user.id;
 
     const alumnos = await alumnoModel.obtenerAlumnosPorProfesor(usuario_id);
-    res.json(alumnos);
+
+    return res.json(alumnos);
 
   } catch (error) {
-    res.status(500).json({ mensaje: "Error al obtener alumnos" });
+    console.error("🔥 ERROR ALUMNOS:", error);
+    return res.status(500).json({ mensaje: "Error al obtener alumnos" });
   }
 };
 

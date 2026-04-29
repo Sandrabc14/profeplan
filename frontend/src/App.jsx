@@ -1,6 +1,3 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Layout from './components/Layout';
-import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -10,28 +7,32 @@ import Notas from './pages/Notas';
 import Tareas from './pages/Tareas';
 import Tutorias from './pages/Tutorias';
 
+import Layout from './components/Layout';
+import ProtectedRoute from './components/ProtectedRoute';
+
+import { Routes, Route } from 'react-router-dom';
+
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <Routes>
 
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
 
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route path="/alumnos" element={<Alumnos />} />
-            <Route path="/calendario" element={<Calendario />} />
-            <Route path="/notas" element={<Notas />} />
-            <Route path="/tareas" element={<Tareas />} />
-            <Route path="/tutorias" element={<Tutorias />} />
-          </Route>
-
+        <Route element={<ProtectedRoute />}>
+          <Route path="/alumnos" element={<Alumnos />} />
+          <Route path="/calendario" element={<Calendario />} />
+          <Route path="/notas" element={<Notas />} />
+          <Route path="/tareas" element={<Tareas />} />
+          <Route path="/tutorias" element={<Tutorias />} />
         </Route>
-      </Routes>
-    </BrowserRouter>
+
+      </Route>
+
+    </Routes>
   );
 }
 
